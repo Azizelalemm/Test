@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Comprehensive Software Testing Quiz - 100 Multiple Choice Questions">
+    <title>Software Testing Quiz | 100 MCQ Assessment</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Outfit:wght@400;600;700;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Background Decoration -->
+    <div class="background-decoration">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="screen active">
+            <div class="welcome-card glass-card">
+                <div class="welcome-header">
+                    <h1 class="title">
+                        <span class="gradient-text">Software Testing Quiz</span>
+                    </h1>
+                    <p class="subtitle">Comprehensive MCQ Assessment</p>
+                </div>
+
+                <div class="quiz-info">
+                    <div class="info-item">
+                        <div class="info-icon">📝</div>
+                        <div class="info-content">
+                            <h3>Questions</h3>
+                            <p>100 Multiple Choice Questions</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">⏱️</div>
+                        <div class="info-content">
+                            <h3>Time Limit</h3>
+                            <p>No time limit - Take your time</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">🎯</div>
+                        <div class="info-content">
+                            <h3>Difficulty Level</h3>
+                            <p>Intermediate to Advanced</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="start-quiz-btn" class="btn btn-primary">
+                    <span>Start Quiz</span>
+                    <svg class="btn-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <!-- Header Progress -->
+            <div class="quiz-header glass-card">
+                <div class="progress-info">
+                    <span class="question-counter">
+                        <span id="current-question">1</span> of <span id="total-questions">100</span>
+                    </span>
+                    <span class="score-display">
+                        Score: <span id="current-score">0</span>
+                    </span>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="question-card glass-card">
+                <div class="question-header">
+                    <span class="question-number" id="question-number">Question 1</span>
+                    <span class="question-category" id="question-category">General Testing</span>
+                </div>
+
+                <h2 class="question-text" id="question-text">Loading question...</h2>
+
+                <div class="options-container" id="options-container">
+                    <!-- Options will be inserted here dynamically -->
+                </div>
+            </div>
+
+            <!-- Submit Section - Always Visible -->
+            <div class="submit-section">
+                <button id="submit-quiz-btn" class="btn btn-primary">
+                    <span>View Results</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M16.667 5L7.5 14.167L3.333 10" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Navigation Controls -->
+            <div class="navigation-controls">
+                <button id="prev-btn" class="btn btn-secondary" disabled>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <span>Previous</span>
+                </button>
+
+                <div class="question-dots" id="question-dots">
+                    <!-- Question dots will be generated here -->
+                </div>
+
+                <button id="next-btn" class="btn btn-secondary">
+                    <span>Next</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <div class="results-card glass-card">
+                <div class="results-header">
+                    <div class="trophy-icon">🏆</div>
+                    <h1 class="gradient-text">Quiz Results</h1>
+                </div>
+
+                <div class="score-circle">
+                    <svg class="score-ring" width="200" height="200">
+                        <circle cx="100" cy="100" r="90" class="score-ring-bg"></circle>
+                        <circle id="score-ring-fill" cx="100" cy="100" r="90" class="score-ring-fill"></circle>
+                    </svg>
+                    <div class="score-text">
+                        <span id="final-score" class="final-score-number">0</span>
+                        <span class="score-label">out of 100</span>
+                    </div>
+                </div>
+
+                <div class="results-stats">
+                    <div class="stat-item">
+                        <div class="stat-value correct" id="correct-answers">0</div>
+                        <div class="stat-label">Correct Answers</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value incorrect" id="incorrect-answers">0</div>
+                        <div class="stat-label">Incorrect Answers</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value percentage" id="percentage">0%</div>
+                        <div class="stat-label">Percentage</div>
+                    </div>
+                </div>
+
+                <div class="performance-message" id="performance-message">
+                    <!-- Performance message will be inserted here -->
+                </div>
+
+                <div class="results-actions">
+                    <button id="review-answers-btn" class="btn btn-secondary">
+                        <span>Review Answers</span>
+                    </button>
+                    <button id="restart-quiz-btn" class="btn btn-primary">
+                        <span>Restart Quiz</span>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path
+                                d="M1.667 10h5m0 0L3.333 6.667M6.667 10L3.333 13.333M10 18.333c4.602 0 8.333-3.731 8.333-8.333S14.602 1.667 10 1.667c-3.201 0-5.983 1.804-7.391 4.456"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Review Screen -->
+        <div id="review-screen" class="screen">
+            <div class="review-header glass-card">
+                <h2>Answer Review</h2>
+                <button id="back-to-results-btn" class="btn btn-secondary">Back to Results</button>
+            </div>
+
+            <div id="review-container" class="review-container">
+                <!-- Review items will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Load quiz data first, then quiz engine -->
+    <script src="quiz-data.js"></script>
+    <script src="quiz.js"></script>
+</body>
+
+</html>

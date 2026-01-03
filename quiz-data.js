@@ -1,0 +1,122 @@
+// All 100 Software Testing MCQ Questions in English with Enhanced Difficulty
+const quizData = [
+    // Section 1: General Introduction to Software Testing (Q1-Q15)
+    { question: "What is software testing?", options: ["Only executing the software and checking results", "The process of evaluating and verifying that a software application works as intended", "Writing code for applications", "Designing user interfaces"], correct: 1, category: "General Testing" },
+    { question: "Which of the following is NOT an objective of software testing?", options: ["Find defects before users encounter them", "Ensure quality in terms of functionality and performance", "Increase the cost of software development", "Validate requirements"], correct: 2, category: "General Testing" },
+    { question: "Testing answers which of the following questions?", options: ["Does the software do what it is supposed to do? (Validation)", "Does it do it correctly without failures? (Verification)", "Both A and B", "Neither A nor B"], correct: 2, category: "General Testing" },
+    { question: "Which statement about testing is INCORRECT?", options: ["Testing only consists of running tests and checking results", "Testing includes test planning and analyzing", "Testing includes designing and implementing tests", "Testing includes reporting test progress"], correct: 0, category: "General Testing" },
+    { question: "Software testing evaluates the software by considering which attributes?", options: ["Reliability, Scalability, Portability", "Re-usability, Usability", "Both A and B", "Only Reliability and Usability"], correct: 2, category: "General Testing" },
+    { question: "What is the primary goal of testing?", options: ["To prove the software has no bugs", "To identify defects and reduce the risk of failures", "To delay the project timeline", "To increase development costs"], correct: 1, category: "General Testing" },
+    { question: "Which of the following is a typical objective of testing?", options: ["To evaluate work products such as requirements and design", "To verify all specified requirements have been fulfilled", "To reduce the level of risk of insufficient software quality", "All of the above"], correct: 3, category: "General Testing" },
+    { question: "Testing may be required to meet:", options: ["Contractual requirements", "Legal requirements", "Industry-specific standards", "All of the above"], correct: 3, category: "General Testing" },
+    { question: "What does 'validation' mean in testing?", options: ["Checking if the software meets business and user expectations", "Building the software correctly", "Debugging the code", "Writing test cases"], correct: 0, category: "General Testing" },
+    { question: "What does 'verification' mean in testing?", options: ["Checking if software does what it should do correctly and consistently", "Running user acceptance tests", "Deploying software to production", "Writing requirements"], correct: 0, category: "General Testing" },
+    { question: "A common misperception about testing is:", options: ["It includes test planning", "It only consists of running tests", "It involves many activities", "It requires test design"], correct: 1, category: "General Testing" },
+    { question: "Which is NOT part of the test process?", options: ["Test planning", "Test execution", "Software development", "Reporting test results"], correct: 2, category: "General Testing" },
+    { question: "What is one benefit of testing before deployment?", options: ["Prevent costly errors after release", "Increase the number of bugs", "Slow down development", "Eliminate all testing needs"], correct: 0, category: "General Testing" },
+    { question: "Testing helps ensure a product is:", options: ["Reliable and secure", "Meets user requirements", "Released on time", "Both A and B"], correct: 3, category: "General Testing" },
+    { question: "Which attribute is NOT typically evaluated in software testing?", options: ["Scalability", "Developer salary", "Portability", "Usability"], correct: 1, category: "General Testing" },
+
+    // Section 2: Testing Objectives & Fundamentals (Q16-Q25)
+    { question: "What is the difference between testing and debugging?", options: ["Testing finds failures; debugging fixes defects", "Testing and debugging are the same", "Debugging finds failures; testing fixes them", "Neither finds nor fixes issues"], correct: 0, category: "Testing Fundamentals" },
+    { question: "Who is typically responsible for debugging?", options: ["Testers", "Developers", "Project managers", "End users"], correct: 1, category: "Testing Fundamentals" },
+    { question: "In Agile development, testers may be involved in:", options: ["Only test execution", "Debugging and component testing", "Only documentation", "None of the above"], correct: 1, category: "Testing Fundamentals" },
+    { question: "Confirmation testing is performed:", options: ["After debugging to check if fixes resolved defects", "Before any testing begins", "Only by developers", "To create new bugs"], correct: 0, category: "Testing Fundamentals" },
+    { question: "Why is testing necessary?", options: ["To reduce risk of failure during operation", "To meet contractual or legal requirements", "To improve software quality", "All of the above"], correct: 3, category: "Testing Fundamentals" },
+    { question: "Having testers involved in requirements reviews can:", options: ["Detect defects early in requirements", "Increase development time unnecessarily", "Create more bugs", "Eliminate the need for testing"], correct: 0, category: "Testing Fundamentals" },
+    { question: "Working closely with developers while code is under development:", options: ["Increases understanding of code and how to test it", "Reduces risk of defects", "Both A and B", "Has no benefit"], correct: 2, category: "Testing Fundamentals" },
+    { question: "Verifying and validating software prior to release:", options: ["Detects failures that might be missed", "Supports debugging process", "Increases likelihood software meets stakeholder needs", "All of the above"], correct: 3, category: "Testing Fundamentals" },
+    { question: "Early defect detection:", options: ["Increases rework costs", "Reduces rework costs", "Has no impact on costs", "Only benefits small projects"], correct: 1, category: "Testing Fundamentals" },
+    { question: "Testing contributions to success include:", options: ["Detecting design defects early", "Improving understanding between testers and developers", "Supporting stakeholder decision-making", "All of the above"], correct: 3, category: "Testing Fundamentals" },
+
+    // Section 3: Errors, Defects, and Failures (Q26-Q35)
+    { question: "What is an ERROR in software testing?", options: ["A problem in the code", "A human mistake made during development", "When software crashes", "A test case failure"], correct: 1, category: "Defects & Failures" },
+    { question: "What is a DEFECT?", options: ["A human mistake", "An imperfection in the software arising from an error", "When software behaves unexpectedly during execution", "A successful test"], correct: 1, category: "Defects & Failures" },
+    { question: "What is a FAILURE?", options: ["A mistake made by a developer", "A bug in the code", "When software behaves unexpectedly during execution", "A requirement document"], correct: 2, category: "Defects & Failures" },
+    { question: "A defect is also called:", options: ["Bug", "Fault", "Both A and B", "Error"], correct: 2, category: "Defects & Failures" },
+    { question: "What causes a failure?", options: ["When a defect is triggered during runtime", "Poor project planning", "Lack of testers", "User mistakes only"], correct: 0, category: "Defects & Failures" },
+    { question: "The sequence from mistake to failure is:", options: ["Error → Defect → Failure", "Failure → Defect → Error", "Defect → Error → Failure", "Error → Failure → Defect"], correct: 0, category: "Defects & Failures" },
+    { question: "Example: Developer misunderstands a formula - this is an:", options: ["Error", "Defect", "Failure", "Bug"], correct: 0, category: "Defects & Failures" },
+    { question: "Example: Incorrect code implements wrong formula - this is a:", options: ["Error", "Defect", "Failure", "Verification"], correct: 1, category: "Defects & Failures" },
+    { question: "Example: Application gives wrong output when run - this is a:", options: ["Error", "Defect", "Failure", "Validation"], correct: 2, category: "Defects & Failures" },
+    { question: "Where can defects occur?", options: ["Requirements, database, code", "Design documents", "Configuration files", "All of the above"], correct: 3, category: "Defects & Failures" },
+
+    // Section 4: Testing Types & Approaches (Q36-Q50)
+    { question: "Manual testing is:", options: ["Checking functionality without automation tools", "Always faster than automated testing", "Not useful in modern development", "Only for mobile applications"], correct: 0, category: "Testing Types" },
+    { question: "White box testing is also called:", options: ["Glass testing or open box testing", "Black box testing", "User testing", "Acceptance testing"], correct: 0, category: "Testing Types" },
+    { question: "In white box testing, the tester needs:", options: ["No knowledge of code", "Knowledge of internal working of the code", "Only user requirements", "Marketing information"], correct: 1, category: "Testing Types" },
+    { question: "Main objectives of white box testing include:", options: ["Code coverage", "Error detection", "Optimization", "All of the above"], correct: 3, category: "Testing Types" },
+    { question: "Which is a white box testing technique?", options: ["Statement coverage", "Branch coverage", "Path coverage", "All of the above"], correct: 3, category: "Testing Types" },
+    { question: "In black box testing, the tester:", options: ["Knows only inputs and expected outputs", "Examines the programming code", "Must be a developer", "Needs source code access"], correct: 0, category: "Testing Types" },
+    { question: "Advantage of black box testing:", options: ["Tester doesn't need programming skills", "Tests from user's point of view", "Test cases are easily repeatable", "All of the above"], correct: 3, category: "Testing Types" },
+    { question: "Disadvantage of black box testing:", options: ["Possibility of repeating tests", "Difficult without clear specifications", "Some programs may not be tested", "All of the above"], correct: 3, category: "Testing Types" },
+    { question: "Gray box testing is:", options: ["Combination of black box and white box testing", "Only for mobile apps", "Same as black box testing", "Not a real testing type"], correct: 0, category: "Testing Types" },
+    { question: "In gray box testing, internal structure is:", options: ["Fully known", "Partially known", "Unknown", "Not relevant"], correct: 1, category: "Testing Types" },
+    { question: "Gray box testing commonly focuses on:", options: ["Context-specific errors in web systems", "Only database issues", "Hardware problems", "Network speed"], correct: 0, category: "Testing Types" },
+    { question: "An objective of gray box testing is:", options: ["Combine advantages of black and white box testing", "Improve overall product quality", "Test from user point of view", "All of the above"], correct: 3, category: "Testing Types" },
+    { question: "Loop testing in white box includes testing:", options: ["Simple loops", "Nested loops", "Concatenated loops", "All of the above"], correct: 3, category: "Testing Types" },
+    { question: "For simple loops, you should test:", options: ["Skip loop entirely", "Go once, twice through loop", "Go n-1, n, n+1 times if max=n", "All of the above"], correct: 3, category: "Testing Types" },
+    { question: "Which is NOT a manual testing type?", options: ["White box testing", "Black box testing", "Automated regression testing", "Gray box testing"], correct: 2, category: "Testing Types" },
+
+    // Section 5: Test Cases & Design (Q51-Q60)
+    { question: "A test scenario is:", options: ["A specific possibility to check functionality", "Same as a test case", "Not needed in testing", "Only for unit testing"], correct: 0, category: "Test Design" },
+    { question: "For 'Check login functionality', which is a test case?", options: ["Check response on valid credentials", "Check response on invalid credentials", "Check response on empty values", "All of the above"], correct: 3, category: "Test Design" },
+    { question: "Test steps are:", options: ["Specific actions to execute the test case", "Optional in testing", "Only for automated tests", "Same as expected results"], correct: 0, category: "Test Design" },
+    { question: "Pre-conditions are:", options: ["Conditions that must be met before test execution", "Same as post-conditions", "Not important", "Only for system testing"], correct: 0, category: "Test Design" },
+    { question: "Post-conditions are:", options: ["State of system after test execution", "Same as pre-conditions", "Not documented", "Only for integration testing"], correct: 0, category: "Test Design" },
+    { question: "A test case is marked as PASSED when:", options: ["Actual result equals expected result", "Actual result differs from expected result", "No test steps executed", "Developer approves it"], correct: 0, category: "Test Design" },
+    { question: "First step in designing test cases:", options: ["Understand requirements", "Write code", "Deploy software", "Train users"], correct: 0, category: "Test Design" },
+    { question: "Equivalence Partitioning involves:", options: ["Dividing inputs into valid/invalid partitions", "Testing all possible inputs", "Only testing valid inputs", "Ignoring boundary values"], correct: 0, category: "Test Design" },
+    { question: "Boundary Value Analysis tests:", options: ["At edges: min, max, just inside/outside", "Only middle values", "Random values", "Only invalid values"], correct: 0, category: "Test Design" },
+    { question: "Decision Table technique is used for:", options: ["Combining multiple conditions logically", "Only binary decisions", "Testing loops", "Performance testing"], correct: 0, category: "Test Design" },
+
+    // Section 6: STLC (Q61-Q70)
+    { question: "STLC stands for:", options: ["Software Testing Life Cycle", "System Testing Life Cycle", "Simple Testing Life Cycle", "Standard Testing Life Cycle"], correct: 0, category: "STLC" },
+    { question: "How many main phases are in STLC?", options: ["4", "5", "6", "7"], correct: 2, category: "STLC" },
+    { question: "The first phase of STLC is:", options: ["Requirement Analysis", "Test Planning", "Test Execution", "Test Closure"], correct: 0, category: "STLC" },
+    { question: "What is the goal of Requirement Analysis phase?", options: ["Understand expected output from product", "Identify blind spots in specifications", "Determine automated testing feasibility", "All of the above"], correct: 3, category: "STLC" },
+    { question: "Test Planning phase aims to:", options: ["Create a plan for testing activities", "Estimate time and efforts", "Select appropriate tools", "All of the above"], correct: 3, category: "STLC" },
+    { question: "Deliverable of Test Planning phase includes:", options: ["Test strategy", "Risk analysis", "Effort estimation", "All of the above"], correct: 3, category: "STLC" },
+    { question: "Test Case Development phase deliverables include:", options: ["Test cases and test data", "Defect reports", "Test metrics", "Environment setup"], correct: 0, category: "STLC" },
+    { question: "In Test Execution phase, you should:", options: ["Execute tests as specified in test plan", "Log defects", "Retest defective modules", "All of the above"], correct: 3, category: "STLC" },
+    { question: "The last phase of STLC is:", options: ["Test Planning", "Test Execution", "Test Closure", "Test Design"], correct: 2, category: "STLC" },
+    { question: "Test Closure phase deliverables include:", options: ["Test metrics", "Test closure report", "Both A and B", "Test cases"], correct: 2, category: "STLC" },
+
+    // Section 7: Control Flow & White Box Testing (Q71-Q75)
+    { question: "Control flow graph (CFG) is used in:", options: ["White box testing", "Black box testing", "User acceptance testing", "Performance testing"], correct: 0, category: "White Box Testing" },
+    { question: "Elements of control flow graph include:", options: ["Statement nodes", "Predicate nodes", "Edges showing flow of control", "All of the above"], correct: 3, category: "White Box Testing" },
+    { question: "Statement coverage means:", options: ["Execute each statement at least once", "Execute each branch twice", "Test all loops", "Test only error paths"], correct: 0, category: "White Box Testing" },
+    { question: "Branch coverage requires:", options: ["Testing true and false branches of decisions", "Only testing true branches", "Ignoring loop conditions", "Testing only main path"], correct: 0, category: "White Box Testing" },
+    { question: "Branch coverage implies statement coverage because:", options: ["Modern languages have no goto statements", "Branches include all statements", "It's the same thing", "Statement coverage is obsolete"], correct: 0, category: "White Box Testing" },
+
+    // Section 8: Static Testing (Q76-Q85)
+    { question: "Static testing involves:", options: ["Evaluating work products without executing code", "Running the software", "Performance testing", "Load testing"], correct: 0, category: "Static Testing" },
+    { question: "Goal of static testing is to:", options: ["Find defects early to reduce cost and risk", "Execute all test cases", "Deploy software", "Train users"], correct: 0, category: "Static Testing" },
+    { question: "Static testing techniques include:", options: ["Reviews and walkthroughs", "Inspections", "Static analysis tools", "All of the above"], correct: 3, category: "Static Testing" },
+    { question: "What can be tested statically?", options: ["Requirements and design documents", "Source code", "Test cases", "All of the above"], correct: 3, category: "Static Testing" },
+    { question: "An informal review is:", options: ["Unstructured peer feedback", "Highly formal with checklists", "Always automated", "Not part of static testing"], correct: 0, category: "Static Testing" },
+    { question: "A formal review includes:", options: ["Planned, documented reviews with agenda", "Defined roles and exit criteria", "Meeting minutes and defect list", "All of the above"], correct: 3, category: "Static Testing" },
+    { question: "Inspection is:", options: ["Highly formal review with defined steps", "Informal chat", "Only for code", "Not a static technique"], correct: 0, category: "Static Testing" },
+    { question: "Walkthrough is:", options: ["Author-led tour of work product", "Automated testing", "Performance testing", "Same as inspection"], correct: 0, category: "Static Testing" },
+    { question: "Advantage of static testing:", options: ["Finds defects early, reducing rework costs", "Improves code maintainability", "Enforces standards", "All of the above"], correct: 3, category: "Static Testing" },
+    { question: "Disadvantage of static testing:", options: ["Time consuming and manual", "Doesn't find runtime vulnerabilities", "Requires trained staff", "All of the above"], correct: 3, category: "Static Testing" },
+
+    // Section 9: Dynamic Testing (Q86-Q92)
+    { question: "Dynamic testing requires:", options: ["Executing the code", "Only reviewing documents", "No test data", "Static analysis"], correct: 0, category: "Dynamic Testing" },
+    { question: "Types of dynamic testing include:", options: ["Unit testing", "Integration testing", "System and acceptance testing", "All of the above"], correct: 3, category: "Dynamic Testing" },
+    { question: "Unit testing focuses on:", options: ["Individual components or functions", "Complete system", "User acceptance", "Integration points"], correct: 0, category: "Dynamic Testing" },
+    { question: "Integration testing verifies:", options: ["Interaction between integrated components", "Only individual units", "User interface only", "Database only"], correct: 0, category: "Dynamic Testing" },
+    { question: "Acceptance testing validates:", options: ["Software against business requirements", "Code syntax", "Performance only", "Security only"], correct: 0, category: "Dynamic Testing" },
+    { question: "Dynamic testing can be:", options: ["Manual or automated", "Only manual", "Only automated", "Neither manual nor automated"], correct: 0, category: "Dynamic Testing" },
+    { question: "Benefit of dynamic testing:", options: ["Detects actual runtime errors", "Improves performance understanding", "Validates real-world scenarios", "All of the above"], correct: 3, category: "Dynamic Testing" },
+
+    // Section 10: Test Management (Q93-Q100)
+    { question: "Test management is concerned with:", options: ["Test resource management", "Test environment management", "Both A and B", "Only documentation"], correct: 2, category: "Test Management" },
+    { question: "Key elements of test management include:", options: ["Test organization and planning", "Test monitoring and quality assurance", "Detailed test design", "All of the above"], correct: 3, category: "Test Management" },
+    { question: "A test manager's responsibilities include:", options: ["Making test strategies", "Interacting with customers on quality", "Obtaining testing resources", "All of the above"], correct: 3, category: "Test Management" },
+    { question: "Test engineers are responsible for:", options: ["Designing test cases", "Developing test tools", "Preparing test environment", "All of the above"], correct: 3, category: "Test Management" },
+    { question: "Product risks involve:", options: ["Work product failing to satisfy user needs", "Project delays", "Budget overruns", "Staff turnover"], correct: 0, category: "Test Management" },
+    { question: "Project risks involve:", options: ["Situations negatively affecting project objectives", "Software not performing intended functions", "Poor user experience", "System architecture issues"], correct: 0, category: "Test Management" },
+    { question: "Examples of product risks include:", options: ["Software might not perform intended functions", "Insufficient response times", "Poor user experience", "All of the above"], correct: 3, category: "Test Management" },
+    { question: "Examples of project risks include:", options: ["Organizational and political issues", "Technical and supplier issues", "Project schedule issues", "All of the above"], correct: 3, category: "Test Management" }
+];
